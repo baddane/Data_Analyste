@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Observatoire de l'Emploi — ANAPEC</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --ink:#0A0A0F;--ink-2:#111118;--ink-3:#1A1A24;--ink-4:#252535;
+      --gold:#C9A84C;--gold-l:#E8C96A;--gold-dim:#7A6230;
+      --cream:#F5F0E8;--cream-2:#EDE5D5;
+      --smoke:#8A8A9A;--smoke-2:#5A5A6A;--white:#FFFFFF;
+      --green:#2ECC71;--green-d:#1A7A44;
+      --amber:#E8A020;--red:#E05050;--blue-a:#4A9EFF;
+      --ff-display:'Playfair Display',Georgia,serif;
+      --ff-mono:'DM Mono','Courier New',monospace;
+      --ff-body:'DM Sans',system-ui,sans-serif;
+      --ease-out:cubic-bezier(0.16,1,0.3,1);
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:var(--ff-body);background:var(--ink);color:var(--cream);min-height:100vh;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.032;
+      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size:180px}
+    ::-webkit-scrollbar{width:3px}
+    ::-webkit-scrollbar-track{background:var(--ink-2)}
+    ::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+    /* HEADER */
+    header{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;
+      display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;
+      background:rgba(10,10,15,.88);backdrop-filter:blur(20px) saturate(180%);
+      border-bottom:1px solid rgba(201,168,76,.14)}
+    .hd-left{display:flex;align-items:center;gap:1.4rem}
+    .hd-logo{font-family:var(--ff-mono);font-size:.72rem;font-weight:500;letter-spacing:4px;
+      color:var(--gold);padding:4px 11px;border:1px solid rgba(201,168,76,.4);border-radius:3px}
+    .hd-sep{width:1px;height:18px;background:rgba(201,168,76,.2)}
+    .hd-title{font-family:var(--ff-body);font-size:.7rem;font-weight:300;
+      color:var(--smoke);letter-spacing:1.5px;text-transform:uppercase}
+    .hd-right{display:flex;align-items:center;gap:.9rem}
+    .hd-ver{font-family:var(--ff-mono);font-size:.6rem;color:var(--smoke-2);letter-spacing:2px}
+    .hd-dot{width:7px;height:7px;border-radius:50%;background:var(--green);
+      box-shadow:0 0 8px var(--green);animation:pulse 2s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:.55;box-shadow:0 0 16px var(--green)}}
+
+    /* HERO */
+    .hero{position:relative;max-width:1280px;margin:0 auto;
+      padding:128px 2.5rem 80px;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+    .hero-eyebrow{font-family:var(--ff-mono);font-size:.62rem;color:var(--gold);
+      letter-spacing:4px;text-transform:uppercase;margin-bottom:1.2rem;
+      display:flex;align-items:center;gap:.6rem}
+    .hero-eyebrow::before{content:'';display:block;width:26px;height:1px;background:var(--gold)}
+    h1{font-family:var(--ff-display);font-size:clamp(2.2rem,3.8vw,3.4rem);
+      font-weight:900;line-height:1.08;color:var(--cream);margin-bottom:1.4rem}
+    h1 em{font-style:italic;color:var(--gold)}
+    .hero-sub{font-size:.88rem;font-weight:300;line-height:1.8;color:var(--smoke);
+      max-width:450px;margin-bottom:2.2rem}
+    .hero-meta{display:flex;gap:.6rem;flex-wrap:wrap;font-family:var(--ff-mono);
+      font-size:.6rem;color:var(--smoke-2)}
+
+    /* UPLOAD PANEL */
+    .panel{background:var(--ink-3);border:1px solid rgba(201,168,76,.2);
+      border-radius:16px;padding:1.8rem;position:relative;overflow:hidden}
+    .panel::before{content:'';position:absolute;top:-1px;left:12%;right:12%;height:1px;
+      background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+    .panel-lbl{font-family:var(--ff-mono);font-size:.58rem;letter-spacing:3px;color:var(--gold);
+      text-transform:uppercase;margin-bottom:1.4rem;display:flex;align-items:center;gap:.6rem}
+    .panel-lbl::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.12)}
+    .field{margin-bottom:1.2rem}
+    .field label{display:block;font-family:var(--ff-mono);font-size:.56rem;
+      letter-spacing:2px;color:var(--smoke);text-transform:uppercase;margin-bottom:.35rem}
+    .field input,.field select{width:100%;background:var(--ink-2);
+      border:1px solid rgba(255,255,255,.07);border-radius:8px;
+      padding:.58rem .95rem;font-family:var(--ff-mono);font-size:.8rem;
+      color:var(--cream);outline:none;transition:border-color .2s,box-shadow .2s}
+    .field input:focus,.field select:focus{border-color:rgba(201,168,76,.5);
+      box-shadow:0 0 0 3px rgba(201,168,76,.07)}
+    .field input::placeholder{color:var(--smoke-2)}
+
+    /* DROP ZONE */
+    .dz{position:relative;border:1.5px dashed rgba(201,168,76,.22);border-radius:11px;
+      padding:1.8rem 1.2rem;text-align:center;cursor:pointer;
+      transition:all .25s var(--ease-out);background:rgba(201,168,76,.02);margin-bottom:1.1rem}
+    .dz:hover,.dz.drag{border-color:var(--gold);background:rgba(201,168,76,.06);transform:translateY(-2px)}
+    .dz.ok{border-style:solid;border-color:var(--green);background:rgba(46,204,113,.04)}
+    .dz input{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .dz-icon{font-size:1.7rem;margin-bottom:.5rem;display:block}
+    .dz-t{font-family:var(--ff-display);font-size:.9rem;color:var(--cream);margin-bottom:.25rem}
+    .dz-s{font-family:var(--ff-mono);font-size:.6rem;color:var(--smoke);letter-spacing:1px}
+    .dz-badge{display:inline-block;margin-top:.5rem;font-family:var(--ff-mono);font-size:.56rem;
+      color:var(--green);background:rgba(46,204,113,.08);
+      border:1px solid rgba(46,204,113,.22);padding:2px 8px;border-radius:20px;letter-spacing:1px}
+
+    /* BTN */
+    .btn-go{width:100%;padding:.82rem;background:linear-gradient(135deg,var(--gold),var(--gold-l));
+      color:var(--ink);border:none;border-radius:9px;font-family:var(--ff-mono);
+      font-size:.75rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;
+      cursor:pointer;transition:all .25s var(--ease-out);position:relative;overflow:hidden}
+    .btn-go:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,168,76,.3)}
+    .btn-go:disabled{opacity:.32;cursor:not-allowed}
+    .form-err{font-family:var(--ff-mono);font-size:.62rem;color:var(--red);margin-top:.55rem;
+      padding:.45rem .8rem;background:rgba(224,80,80,.07);border-left:2px solid var(--red);border-radius:4px}
+
+    /* LOADER */
+    .ov{display:none;position:fixed;inset:0;z-index:500;background:rgba(10,10,15,.92);
+      backdrop-filter:blur(14px);align-items:center;justify-content:center;
+      flex-direction:column;gap:1.8rem}
+    .ov.on{display:flex}
+    .ring{width:52px;height:52px;position:relative}
+    .ring::before,.ring::after{content:'';position:absolute;inset:0;border-radius:50%}
+    .ring::before{border:1.5px solid rgba(201,168,76,.12)}
+    .ring::after{border:1.5px solid transparent;border-top-color:var(--gold);animation:spin .65s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .ov-prog{width:180px;height:1px;background:rgba(201,168,76,.12);border-radius:1px;overflow:hidden}
+    .ov-bar{height:100%;background:var(--gold);animation:prog 2.4s cubic-bezier(.65,0,.35,1) infinite}
+    @keyframes prog{0%{width:0;margin-left:0}50%{width:65%}100%{width:0;margin-left:100%}}
+    .ov-lbl{font-family:var(--ff-mono);font-size:.6rem;color:var(--smoke);letter-spacing:3px;text-transform:uppercase}
+
+    /* DIVIDER */
+    .divider{max-width:1280px;margin:0 auto;height:1px;
+      background:linear-gradient(90deg,transparent,rgba(201,168,76,.12),transparent)}
+
+    /* RESULTS */
+    #results{display:none;max-width:1280px;margin:0 auto;padding:0 2.5rem 6rem}
+    .res-hdr{padding:3.5rem 0 2.5rem;display:flex;align-items:flex-end;
+      justify-content:space-between;flex-wrap:wrap;gap:1.2rem}
+    .res-meta{font-family:var(--ff-mono);font-size:.58rem;color:var(--smoke-2);
+      letter-spacing:3px;text-transform:uppercase;margin-bottom:.45rem}
+    .res-title{font-family:var(--ff-display);font-size:1.9rem;font-weight:700;color:var(--cream)}
+    .res-title em{font-style:italic;color:var(--gold)}
+    .btn-dl{display:inline-flex;align-items:center;gap:.45rem;padding:.6rem 1.3rem;
+      border:1px solid rgba(201,168,76,.38);border-radius:8px;background:transparent;
+      font-family:var(--ff-mono);font-size:.62rem;color:var(--gold);
+      letter-spacing:2px;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:all .2s}
+    .btn-dl:hover{background:rgba(201,168,76,.08);border-color:var(--gold);transform:translateY(-1px)}
+
+    /* KPI GRID */
+    .kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+      background:rgba(201,168,76,.07);border:1px solid rgba(201,168,76,.07);
+      border-radius:14px;overflow:hidden;margin-bottom:2.8rem}
+    .kc{background:var(--ink-2);padding:1.6rem 1.4rem;position:relative;transition:background .2s;cursor:default}
+    .kc:hover{background:var(--ink-3)}
+    .kc::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent}
+    .kc[da=gold]::after{background:var(--gold)}
+    .kc[da=green]::after{background:var(--green)}
+    .kc[da=blue]::after{background:var(--blue-a)}
+    .kc[da=amber]::after{background:var(--amber)}
+    .kc[da=red]::after{background:var(--red)}
+    .kc-lbl{font-family:var(--ff-mono);font-size:.56rem;letter-spacing:3px;
+      color:var(--smoke);text-transform:uppercase;margin-bottom:.7rem}
+    .kc-val{font-family:var(--ff-mono);font-size:2.2rem;font-weight:500;
+      line-height:1;color:var(--cream);margin-bottom:.45rem}
+    .kc[da=gold]  .kc-val{color:var(--gold-l)}
+    .kc[da=green] .kc-val{color:var(--green)}
+    .kc[da=blue]  .kc-val{color:var(--blue-a)}
+    .kc[da=amber] .kc-val{color:var(--amber)}
+    .kc[da=red]   .kc-val{color:var(--red)}
+    .kc-sub{font-family:var(--ff-mono);font-size:.58rem;color:var(--smoke-2);letter-spacing:.3px}
+
+    /* SECTION */
+    .sec{margin-bottom:2.8rem;opacity:0;transform:translateY(18px);
+      animation:rev .55s var(--ease-out) forwards}
+    @keyframes rev{to{opacity:1;transform:translateY(0)}}
+    .sec-hdr{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem;
+      padding-bottom:.9rem;border-bottom:1px solid rgba(201,168,76,.1)}
+    .sec-num{font-family:var(--ff-mono);font-size:.56rem;color:var(--gold-dim);letter-spacing:3px}
+    .sec-title{font-family:var(--ff-display);font-size:1.15rem;font-weight:700;color:var(--cream)}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+    .grid1{display:grid;grid-template-columns:1fr;gap:1.4rem}
+
+    /* INSIGHT CARD */
+    .card{background:var(--ink-3);border:1px solid rgba(255,255,255,.055);
+      border-radius:12px;padding:1.4rem;position:relative;overflow:hidden}
+    .card::before{content:'';position:absolute;top:0;left:0;width:2px;height:100%;
+      background:var(--gold);opacity:.35}
+    .card-ttl{font-family:var(--ff-mono);font-size:.58rem;color:var(--gold);
+      letter-spacing:3px;text-transform:uppercase;margin-bottom:.95rem}
+
+    /* DATA TABLE */
+    .dt{width:100%;border-collapse:collapse;font-size:.78rem}
+    .dt thead th{font-family:var(--ff-mono);font-size:.54px;letter-spacing:2px;color:var(--smoke);
+      text-transform:uppercase;text-align:left;padding:.45rem .7rem;font-weight:400;
+      border-bottom:1px solid rgba(255,255,255,.05)}
+    .dt thead th{font-size:.54rem}
+    .dt tbody tr{border-bottom:1px solid rgba(255,255,255,.025)}
+    .dt tbody tr:hover td{background:rgba(201,168,76,.025)}
+    .dt tbody td{padding:.5rem .7rem;color:var(--cream-2);font-weight:300}
+    .dt tbody td:first-child{color:var(--cream)}
+    .dt tbody td.m{font-family:var(--ff-mono);font-size:.76rem}
+
+    /* BAR ROW */
+    .br{display:flex;align-items:center;gap:.75rem;margin-bottom:.5rem}
+    .br-n{font-family:var(--ff-body);font-size:.73rem;font-weight:300;color:var(--cream-2);
+      flex:0 0 130px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .br-t{flex:1;height:3px;background:rgba(255,255,255,.055);border-radius:2px;overflow:hidden}
+    .br-f{height:100%;border-radius:2px;transition:width .8s var(--ease-out)}
+    .f-gold{background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
+    .f-green{background:linear-gradient(90deg,var(--green-d),var(--green))}
+    .f-blue{background:linear-gradient(90deg,#2A6AAF,var(--blue-a))}
+    .f-amber{background:linear-gradient(90deg,#8A5010,var(--amber))}
+    .f-red{background:linear-gradient(90deg,#7A2020,var(--red))}
+    .br-v{font-family:var(--ff-mono);font-size:.65rem;color:var(--smoke);
+      min-width:40px;text-align:right}
+
+    /* PILLS */
+    .pill{display:inline-block;padding:2px 8px;border-radius:20px;
+      font-family:var(--ff-mono);font-size:.56rem;font-weight:500;letter-spacing:.5px}
+    .p-green{background:rgba(46,204,113,.1);color:var(--green);border:1px solid rgba(46,204,113,.18)}
+    .p-amber{background:rgba(232,160,32,.1);color:var(--amber);border:1px solid rgba(232,160,32,.18)}
+    .p-red{background:rgba(224,80,80,.1);color:var(--red);border:1px solid rgba(224,80,80,.18)}
+    .p-gold{background:rgba(201,168,76,.09);color:var(--gold);border:1px solid rgba(201,168,76,.18)}
+    .p-blue{background:rgba(74,158,255,.09);color:var(--blue-a);border:1px solid rgba(74,158,255,.18)}
+
+    /* STRIP */
+    .strip{padding:.65rem .95rem;border-radius:8px;font-size:.77rem;
+      margin-bottom:.9rem;line-height:1.65}
+    .s-gold{background:rgba(201,168,76,.06);border-left:2px solid var(--gold);color:var(--cream-2)}
+    .s-green{background:rgba(46,204,113,.05);border-left:2px solid var(--green);color:var(--cream-2)}
+
+    /* DONUT */
+    .donut-wrap{display:flex;align-items:center;gap:1.4rem}
+    .donut-svg{flex:0 0 88px}
+    .d-leg-item{display:flex;align-items:center;gap:.45rem;margin-bottom:.42rem;
+      font-size:.73rem;font-weight:300;color:var(--cream-2)}
+    .d-dot{width:7px;height:7px;border-radius:2px;flex-shrink:0}
+    .d-pct{margin-left:auto;font-family:var(--ff-mono);font-size:.62rem;color:var(--smoke)}
+
+    /* SPARKLINE */
+    .spark{display:flex;align-items:flex-end;gap:3px;height:44px;margin:.9rem 0 .4rem}
+    .sp-col{flex:1;border-radius:2px 2px 0 0;background:var(--gold);
+      transition:height .5s var(--ease-out);min-height:2px;position:relative;cursor:pointer}
+    .sp-col:hover::after{content:attr(data-val);position:absolute;bottom:calc(100%+4px);
+      left:50%;transform:translateX(-50%);font-family:var(--ff-mono);font-size:.52rem;
+      color:var(--gold);white-space:nowrap;background:var(--ink-4);
+      padding:2px 5px;border-radius:3px;pointer-events:none}
+    .spark-lbl{display:flex;justify-content:space-between;
+      font-family:var(--ff-mono);font-size:.52rem;color:var(--smoke-2)}
+
+    @media(max-width:900px){.hero{grid-template-columns:1fr}.kpi-grid{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}}
+    @media(max-width:560px){header{padding:0 1.1rem}.hero{padding:108px 1.1rem 55px}#results{padding:0 1.1rem 4rem}.hd-title{display:none}.kpi-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hd-left">
+    <span class="hd-logo">ANAPEC</span>
+    <span class="hd-sep"></span>
+    <span class="hd-title">Observatoire de l'Emploi</span>
+  </div>
+  <div class="hd-right">
+    <span class="hd-ver">v2.0</span>
+    <div class="hd-dot"></div>
+  </div>
+</header>
+
+<div class="ov" id="loader">
+  <div class="ring"></div>
+  <div class="ov-prog"><div class="ov-bar"></div></div>
+  <div class="ov-lbl" id="loaderTxt">Analyse en cours</div>
+</div>
+
+<div class="hero">
+  <div>
+    <div class="hero-eyebrow">Rapport d'analyse</div>
+    <h1>Analyse <em>fine</em><br/>des chercheurs<br/>d'emploi</h1>
+    <p class="hero-sub">Chargez une extraction ANAPEC pour obtenir une analyse complète — démographie, diplômes, taux d'insertion par profil, évolution temporelle — et téléchargez le rapport Excel mis en forme.</p>
+    <div class="hero-meta">
+      <span>↳ Formats : .xls · .xlsx</span>
+      <span>·</span><span>Jusqu'à 20 000 entrées</span>
+      <span>·</span><span>Traitement serveur</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-lbl">Configuration</div>
+    <div class="field">
+      <label>Période du rapport</label>
+      <input type="text" id="periode" placeholder="ex: 2025 · T4 2025" value="2025"/>
+    </div>
+    <div class="panel-lbl">Fichier source</div>
+    <div class="dz" id="dropZone">
+      <span class="dz-icon" id="dzIcon">📂</span>
+      <div class="dz-t" id="dzTitle">Déposez votre extraction XLS</div>
+      <div class="dz-s" id="dzSub">Liste chercheurs d'emploi ANAPEC</div>
+      <input type="file" id="fileInput" accept=".xls,.xlsx"/>
+    </div>
+    <div id="formErr"></div>
+    <button class="btn-go" id="btnGo" disabled>Lancer l'analyse →</button>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div id="results">
+  <div class="res-hdr">
+    <div>
+      <div class="res-meta">Résultats d'analyse</div>
+      <div class="res-title">Tableau de bord — <em id="periodeLabel"></em></div>
+    </div>
+    <a id="btnDl" class="btn-dl" href="#" download>↓ Rapport Excel</a>
+  </div>
+  <div class="kpi-grid" id="kpiGrid"></div>
+  <div id="sectionsWrap"></div>
+</div>
+
+<script>
+let selFile=null;
+const dropZone=document.getElementById('dropZone'),fileInput=document.getElementById('fileInput');
+dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('drag')});
+dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('drag'));
+dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('drag');if(e.dataTransfer.files[0])setFile(e.dataTransfer.files[0])});
+fileInput.addEventListener('change',()=>{if(fileInput.files[0])setFile(fileInput.files[0])});
+function setFile(f){
+  selFile=f;dropZone.classList.add('ok');
+  document.getElementById('dzIcon').textContent='✅';
+  document.getElementById('dzTitle').textContent=f.name;
+  document.getElementById('dzSub').innerHTML=`<span class="dz-badge">${(f.size/1024).toFixed(0)} Ko — prêt</span>`;
+  document.getElementById('btnGo').disabled=false;
+}
+
+document.getElementById('btnGo').addEventListener('click',async()=>{
+  if(!selFile)return;
+  document.getElementById('formErr').innerHTML='';
+  setLoader(true,'Lecture du fichier');
+  document.getElementById('btnGo').disabled=true;
+  try{
+    const fd=new FormData();
+    fd.append('periode',document.getElementById('periode').value||'2025');
+    fd.append('fichier',selFile);
+    setLoader(true,'Analyse des données');
+    const res=await fetch('/api/analyse',{method:'POST',body:fd});
+    if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error||`Erreur ${res.status}`)}
+    setLoader(true,'Génération du rapport');
+    const json=await res.json();
+    const blob=b64Blob(json.excel_b64,'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+    const url=URL.createObjectURL(blob);
+    const dl=document.getElementById('btnDl');dl.href=url;dl.download=json.filename;
+    buildResults(json.data,json.periode);
+  }catch(e){
+    document.getElementById('formErr').innerHTML=`<div class="form-err">↳ ${e.message}</div>`;
+  }finally{setLoader(false);document.getElementById('btnGo').disabled=false}
+});
+
+function buildResults(d,periode){
+  document.getElementById('periodeLabel').textContent=periode;
+  buildKPIs(d);buildSections(d);
+  const el=document.getElementById('results');el.style.display='block';
+  setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),80);
+}
+
+function buildKPIs(d){
+  const tot=d.total;
+  const kpis=[
+    {l:'Inscrits',v:fmt(tot),s:`H : ${fmt(d.hommes)} · F : ${fmt(d.femmes)}`,da:'gold'},
+    {l:'Actifs',v:fmt(d.actifs),s:pct(d.actifs,tot),da:'amber'},
+    {l:'Insérés',v:fmt(d.inseres),s:`H : ${d.inseres_h} · F : ${d.inseres_f}`,da:'green'},
+    {l:'Taux insertion',v:d.taux_insertion+'%',s:`H : ${d.taux_insertion_h}% · F : ${d.taux_insertion_f}%`,da:'blue'},
+    {l:'Âge médian',v:(d.age_median||'—')+(d.age_median?' ans':''),s:`${d.age_min}–${d.age_max} ans`,da:'gold'},
+    {l:'Validés',v:fmt(d.statut_inscription?.['Validé administrativement']??0),s:pct(d.statut_inscription?.['Validé administrativement']??0,tot),da:'green'},
+    {l:'Non fiabilisés',v:fmt(d.statut_inscription?.['Non fiabilisé']??0),s:pct(d.statut_inscription?.['Non fiabilisé']??0,tot),da:'amber'},
+    {l:'Inactifs',v:fmt(d.inactifs),s:pct(d.inactifs,tot),da:'red'},
+  ];
+  document.getElementById('kpiGrid').innerHTML=kpis.map(k=>`<div class="kc" da="${k.da}"><div class="kc-lbl">${k.l}</div><div class="kc-val">${k.v}</div><div class="kc-sub">${k.s}</div></div>`).join('');
+}
+
+function buildSections(d){
+  const wrap=document.getElementById('sectionsWrap');wrap.innerHTML='';
+  const secs=[
+    {n:'01',t:'Démographie & Genre',h:s01(d)},
+    {n:'02',t:'Répartition par Âge',h:s02(d)},
+    {n:'03',t:"Statut d'Activité",h:s03(d)},
+    {n:'04',t:"Statut d'Inscription",h:s04(d)},
+    {n:'05',t:'Niveaux de Diplôme',h:s05(d)},
+    {n:'06',t:'Spécialités — Top 15',h:s06(d)},
+    {n:'07',t:"Taux d'Insertion par Niveau",h:s07(d)},
+    {n:'08',t:'Évolution des Inscriptions',h:s08(d)},
+  ];
+  secs.forEach((s,i)=>{
+    const div=document.createElement('div');
+    div.className='sec';div.style.animationDelay=`${i*.07}s`;
+    div.innerHTML=`<div class="sec-hdr"><span class="sec-num">${s.n}</span><span class="sec-title">${s.t}</span></div>${s.h}`;
+    wrap.appendChild(div);
+  });
+}
+
+function s01(d){
+  const tot=d.total;
+  const gap=(d.taux_insertion_f-d.taux_insertion_h).toFixed(1);
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Genre — répartition</div>
+      ${donut({'Hommes':d.hommes,'Femmes':d.femmes},['#C9A84C','#4A9EFF'])}
+      <div class="strip s-gold" style="margin-top:.9rem;font-size:.74rem">
+        Total <strong>${fmt(tot)}</strong> inscrits —
+        <span style="color:var(--gold)">${fmt(d.hommes)} H (${pct(d.hommes,tot)})</span> ·
+        <span style="color:var(--blue-a)">${fmt(d.femmes)} F (${pct(d.femmes,tot)})</span>
+      </div>
+    </div>
+    <div class="card"><div class="card-ttl">Insertion — comparaison H / F</div>
+      ${br2('Hommes insérés',d.inseres_h,d.inseres,'#C9A84C')}
+      ${br2('Femmes insérées',d.inseres_f,d.inseres,'#4A9EFF')}
+      ${br2('Taux H',d.taux_insertion_h,100,'#C9A84C','%')}
+      ${br2('Taux F',d.taux_insertion_f,100,'#4A9EFF','%')}
+      <div class="strip s-green" style="margin-top:.8rem;font-size:.74rem">
+        ${parseFloat(gap)>0?`✦ Les femmes s'insèrent mieux de <strong>+${gap} pts</strong>`:`✦ Les hommes s'insèrent mieux de <strong>${Math.abs(gap)} pts</strong>`}
+      </div>
+    </div>
+  </div>`;
+}
+
+function s02(d){
+  const entries=Object.entries(d.tranches_age||{});
+  const maxV=Math.max(...entries.map(([,v])=>v),1);
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Inscrits par tranche</div>
+      <div class="strip s-gold" style="margin-bottom:.9rem;font-size:.74rem">Âge médian <strong>${d.age_median} ans</strong> · Min ${d.age_min} · Max ${d.age_max}</div>
+      ${entries.map(([tr,nb])=>br(tr,nb,maxV)).join('')}
+    </div>
+    <div class="card"><div class="card-ttl">Taux d'insertion par tranche</div>
+      ${entries.map(([tr])=>{
+        const ast=d.age_statut?.[tr]||{};const ins=ast.Inséré||0,act=ast.Actif||0;
+        const base=ins+act;const taux=base?(ins/base*100).toFixed(1):0;
+        const col=taux>=35?'green':taux>=20?'amber':'red';
+        return br(tr,parseFloat(taux),100,col,'%');
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function s03(d){
+  const rows=Object.entries(d.act_genre||{}).map(([s,g])=>{
+    const tot=(g.M||0)+(g.F||0);
+    const pill=s==='Inséré'?'p-green':s==='Inactif'?'p-red':'p-amber';
+    return `<tr><td><span class="pill ${pill}">${s}</span></td><td class="m">${fmt(g.M||0)}</td><td class="m">${fmt(g.F||0)}</td><td class="m">${fmt(tot)}</td><td class="m">${pct(tot,d.total)}</td></tr>`;
+  }).join('');
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Détail par statut & genre</div>
+      <table class="dt"><thead><tr><th>Statut</th><th>Hommes</th><th>Femmes</th><th>Total</th><th>% tot.</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+    <div class="card"><div class="card-ttl">Répartition visuelle</div>
+      ${donut(d.statut_activite||{},['#E8A020','#2ECC71','#E05050'])}
+    </div>
+  </div>`;
+}
+
+function s04(d){
+  const items=Object.entries(d.statut_inscription||{});
+  const maxV=Math.max(...items.map(([,v])=>v),1);
+  const cols={'Validé administrativement':'green','Non fiabilisé':'amber','Déclaratif':'blue'};
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Répartition des statuts</div>
+      ${items.map(([s,n])=>br(s,n,maxV,cols[s]||'gold')).join('')}
+    </div>
+    <div class="card"><div class="card-ttl">Vue proportionnelle</div>
+      ${donut(d.statut_inscription||{},['#2ECC71','#E8A020','#4A9EFF'])}
+    </div>
+  </div>`;
+}
+
+function s05(d){
+  const sorted=Object.entries(d.niveaux_diplome||{}).sort(([,a],[,b])=>b-a);
+  const maxV=Math.max(...sorted.map(([,v])=>v),1);
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Effectifs par niveau</div>
+      ${sorted.slice(0,12).map(([niv,nb])=>br(niv.length>28?niv.slice(0,28)+'…':niv,nb,maxV)).join('')}
+    </div>
+    <div class="card"><div class="card-ttl">H / F & taux d'insertion</div>
+      <table class="dt"><thead><tr><th>Niveau</th><th>H</th><th>F</th><th>Tot.</th><th>Tx.ins.</th></tr></thead>
+      <tbody>${sorted.slice(0,12).map(([niv,nb])=>{
+        const g=d.niv_genre?.[niv]||{};const ti=d.insertion_par_niveau?.[niv];
+        const pc=ti!=null?`<span class="pill ${ti>=40?'p-green':ti>=20?'p-amber':'p-red'}">${ti}%</span>`:'—';
+        return `<tr><td style="font-size:.7rem">${niv.length>22?niv.slice(0,22)+'…':niv}</td><td class="m">${g.M||0}</td><td class="m">${g.F||0}</td><td class="m">${nb}</td><td>${pc}</td></tr>`;
+      }).join('')}</tbody></table>
+    </div>
+  </div>`;
+}
+
+function s06(d){
+  const items=Object.entries(d.specialites||{});
+  const maxV=Math.max(...items.map(([,v])=>v),1);
+  const mid=Math.ceil(items.length/2);
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Rang 1–${mid}</div>
+      ${items.slice(0,mid).map(([sp,n])=>br(sp.length>30?sp.slice(0,30)+'…':sp,n,maxV)).join('')}
+    </div>
+    <div class="card"><div class="card-ttl">Rang ${mid+1}–${items.length}</div>
+      ${items.slice(mid).map(([sp,n])=>br(sp.length>30?sp.slice(0,30)+'…':sp,n,maxV,'blue')).join('')}
+    </div>
+  </div>`;
+}
+
+function s07(d){
+  const sorted=Object.entries(d.insertion_par_niveau||{}).sort(([,a],[,b])=>b-a);
+  const mid=Math.ceil(sorted.length/2);
+  const tiRow=([niv,taux])=>{
+    const col=taux>=40?'green':taux>=20?'amber':'red';
+    const pill=taux>=40?'p-green':taux>=20?'p-amber':'p-red';
+    const lec=taux>=40?'Fort':taux>=20?'Moyen':'Faible';
+    return `<tr><td style="font-size:.7rem">${niv.length>24?niv.slice(0,24)+'…':niv}</td>
+      <td><div class="br-t" style="width:72px;display:inline-block;vertical-align:middle"><div class="br-f f-${col}" style="width:${taux}%"></div></div></td>
+      <td class="m">${taux}%</td><td><span class="pill ${pill}">${lec}</span></td></tr>`;
+  };
+  return `<div class="strip s-gold" style="margin-bottom:1.3rem;font-size:.76rem">
+    Taux global : <strong>${d.taux_insertion}%</strong> — H : ${d.taux_insertion_h}% · F : ${d.taux_insertion_f}%
+    &ensp;<span class="pill p-green">Fort ≥ 40%</span>
+    <span class="pill p-amber" style="margin:0 .25rem">Moyen 20–40%</span>
+    <span class="pill p-red">Faible &lt; 20%</span>
+  </div>
+  <div class="grid2">
+    <div class="card"><div class="card-ttl">Rang 1–${mid}</div>
+      <table class="dt"><thead><tr><th>Niveau</th><th></th><th>Taux</th><th>Appréciation</th></tr></thead>
+      <tbody>${sorted.slice(0,mid).map(tiRow).join('')}</tbody></table>
+    </div>
+    <div class="card"><div class="card-ttl">Rang ${mid+1}–${sorted.length}</div>
+      <table class="dt"><thead><tr><th>Niveau</th><th></th><th>Taux</th><th>Appréciation</th></tr></thead>
+      <tbody>${sorted.slice(mid).map(tiRow).join('')}</tbody></table>
+    </div>
+  </div>`;
+}
+
+function s08(d){
+  const items=Object.entries(d.inscriptions_mois||{}).sort(([a],[b])=>a.localeCompare(b));
+  if(!items.length)return `<div class="card"><p style="color:var(--smoke);font-size:.8rem">Aucune donnée temporelle.</p></div>`;
+  const maxV=Math.max(...items.map(([,v])=>v),1);
+  return `<div class="grid2">
+    <div class="card"><div class="card-ttl">Évolution mensuelle</div>
+      <div class="spark">${items.map(([m,n])=>`<div class="sp-col" style="height:${Math.round(n/maxV*100)}%" data-val="${n}" title="${m}"></div>`).join('')}</div>
+      <div class="spark-lbl">${items.map(([m])=>`<span>${m.slice(-5)}</span>`).join('')}</div>
+    </div>
+    <div class="card"><div class="card-ttl">Détail mensuel</div>
+      <table class="dt"><thead><tr><th>Mois</th><th>Inscriptions</th><th>% total</th></tr></thead>
+      <tbody>${items.map(([m,n])=>`<tr><td class="m">${m}</td><td class="m">${fmt(n)}</td><td class="m">${pct(n,d.total)}</td></tr>`).join('')}</tbody></table>
+    </div>
+  </div>`;
+}
+
+/* ── composants ── */
+function br(label,val,max,color='gold',suffix=''){
+  const w=max?Math.round(val/max*100):0;
+  return `<div class="br"><span class="br-n">${label}</span><div class="br-t"><div class="br-f f-${color}" style="width:${w}%"></div></div><span class="br-v">${suffix?val+suffix:fmt(val)}</span></div>`;
+}
+function br2(label,val,max,hex,suffix=''){
+  const w=max?Math.round(val/max*100):0;
+  return `<div class="br"><span class="br-n" style="font-size:.7rem">${label}</span><div class="br-t"><div class="br-f" style="width:${w}%;background:${hex}"></div></div><span class="br-v">${val}${suffix}</span></div>`;
+}
+function donut(dataObj,colors){
+  const entries=Object.entries(dataObj);
+  const total=entries.reduce((s,[,v])=>s+v,0);
+  if(!total)return '<p style="color:var(--smoke-2);font-size:.73rem">Aucune donnée</p>';
+  const R=35,cx=44,cy=44;let paths='',offset=0;
+  const arcs=entries.map(([label,val],i)=>{
+    const frac=val/total,angle=frac*Math.PI*2;
+    const x1=cx+R*Math.sin(offset),y1=cy-R*Math.cos(offset);
+    offset+=angle;
+    const x2=cx+R*Math.sin(offset),y2=cy-R*Math.cos(offset);
+    const large=frac>0.5?1:0,col=colors[i%colors.length];
+    return{label,val,frac,col,path:`<path d="M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 ${large} 1 ${x2} ${y2}Z" fill="${col}" opacity=".82"/>`};
+  });
+  const svg=`<svg class="donut-svg" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="${cx}" cy="${cy}" r="${R}" fill="rgba(255,255,255,.025)"/>
+    ${arcs.map(a=>a.path).join('')}
+    <circle cx="${cx}" cy="${cy}" r="${R*.56}" fill="var(--ink-3)"/>
+    <text x="${cx}" y="${cy+4}" text-anchor="middle" font-size="8.5" font-family="DM Mono,monospace" fill="var(--cream)" font-weight="500">${total>999?Math.round(total/1000)+'k':total}</text>
+  </svg>`;
+  const leg=`<div style="flex:1">${arcs.map(a=>`<div class="d-leg-item"><div class="d-dot" style="background:${a.col}"></div><span>${a.label}</span><span class="d-pct">${fmt(a.val)} · ${(a.frac*100).toFixed(1)}%</span></div>`).join('')}</div>`;
+  return `<div class="donut-wrap">${svg}${leg}</div>`;
+}
+function fmt(n){return n==null?'—':Number(n).toLocaleString('fr-FR')}
+function pct(n,d){return d?(n/d*100).toFixed(1)+'%':'0.0%'}
+function setLoader(on,txt=''){document.getElementById('loader').classList.toggle('on',on);if(txt)document.getElementById('loaderTxt').textContent=txt}
+function b64Blob(b64,mime){const raw=atob(b64),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);return new Blob([arr],{type:mime})}
+</script>
+</body>
+</html>
